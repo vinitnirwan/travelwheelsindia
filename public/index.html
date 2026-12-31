@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0D0D0F" />
+  <meta name="description" content="TravelWheels India — Safe, Comfortable & Reliable taxi, outstation cab, airport transfer, tempo traveller and tour package bookings across India. 24/7 support: +91 9351906895." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TravelWheels" />
+  <title>TravelWheels India — Your Journey, Our Priority</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#F2AE1C',
+              goldDark: '#D9960C',
+              goldLight: '#FEF6DF',
+              dark: '#0D0D0F',
+              charcoal: '#1A1A1E',
+              cream: '#F7F6F2'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #FFFFFF; color: #111114; overflow-x: hidden; }
+    .hero-scrim { background: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 38%, rgba(255,255,255,0.32) 68%, rgba(255,255,255,0.05) 100%); }
+    @media (max-width: 767px) { .hero-scrim { background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 55%, rgba(255,255,255,0.35) 100%); } }
+    .vehicle-img { transition: transform 0.35s ease; }
+    .vehicle-card:hover .vehicle-img { transform: scale(1.04); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+    @keyframes slideUp { from { transform: translate(-50%, 16px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+    @media (max-width: 767px) { body { padding-bottom: 74px; } }
+  
+    /* ====== PREMIUM MOTION & ANIMATIONS ====== */
+    #scrollProgressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #F2AE1C, #FFD666, #D9960C);
+      box-shadow: 0 0 10px rgba(242,174,28,0.65);
+      z-index: 80; transition: width 0.08s linear;
+    }
+    /* Brand Preloader */
+    #twPreloader {
+      position: fixed; inset: 0; z-index: 100; background: #0D0D0F;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #twPreloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring {
+      width: 92px; height: 92px; border-radius: 9999px;
+      border: 3px solid rgba(242,174,28,0.2); border-top-color: #F2AE1C;
+      animation: spinSlow 0.9s linear infinite; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    /* Hero Ken Burns subtle motion */
+    .hero-kenburns {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0,0,0); }
+      100% { transform: scale(1.08) translate3d(-1.5%, -0.5%, 0); }
+    }
+
+    /* Hero staggered entrance */
+    .hero-enter { opacity: 0; transform: translateY(24px); animation: heroFadeUp 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .hero-delay-1 { animation-delay: 0.12s; }
+    .hero-delay-2 { animation-delay: 0.24s; }
+    .hero-delay-3 { animation-delay: 0.36s; }
+    .hero-delay-4 { animation-delay: 0.48s; }
+    @keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* Shimmer sweep CTA button */
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.48), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.2s infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    /* Continuous Route Marquee */
+    .marquee-wrap { overflow: hidden; white-space: nowrap; }
+    .marquee-track {
+      display: inline-flex; align-items: center; gap: 2.5rem;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* 3D Tilt & Float for Vehicle Cards */
+    .vehicle-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .vehicle-card:hover .vehicle-img { transform: scale(1.07) translateY(-4px); }
+
+    /* Floating FAB Pulse */
+    .fab-pulse { animation: fabRing 2.2s infinite; }
+    @keyframes fabRing {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    /* Animated speed line accent */
+    .speed-line {
+      height: 2px; background: linear-gradient(90deg, #0D0D0F 0%, #F2AE1C 50%, #0D0D0F 100%);
+      background-size: 200% 100%; animation: speedFlow 4s linear infinite;
+    }
+    @keyframes speedFlow { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-kenburns, .marquee-track, .btn-shimmer::after, .fab-pulse, .speed-line, .loader-ring { animation: none !important; }
+      .reveal, .hero-enter { opacity: 1 !important; transform: none !important; animation: none !important; }
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
+  <div id="scrollProgressBar"></div>
+  <div id="twPreloader" aria-hidden="true">
+    <div class="relative flex items-center justify-center">
+      <div class="loader-ring"></div>
+      <img src="./assets/app-icon.png" alt="TravelWheels India" class="absolute w-14 h-14 rounded-full bg-white p-1 object-contain" />
+    </div>
+    <p class="mt-4 text-xs font-black tracking-[0.28em] uppercase text-white">TRAVEL<span class="text-brand-gold">WHEELS</span> INDIA</p>
+    <p class="mt-1 text-[10px] tracking-widest uppercase text-neutral-400">Your Journey • Our Priority</p>
+  </div>
+
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <a href="#home" id="brandHomeLink" class="flex items-center gap-2.5 shrink-0 focus:outline-none" aria-label="TravelWheels India Home">
+          <img src="./assets/logo.png" alt="TravelWheels India" class="h-10 sm:h-12 md:h-14 w-auto object-contain" />
+        </a>
+
+        <!-- Desktop Nav (Customer Mode) -->
+        <nav id="customerDesktopNav" class="hidden lg:flex items-center gap-6 text-[13px] font-bold tracking-wider text-neutral-800 uppercase">
+          <a href="#home" class="hover:text-brand-gold transition-colors border-b-2 border-brand-gold pb-0.5">Home</a>
+          <a href="#fleet" class="hover:text-brand-gold transition-colors">Fleet</a>
+          <a href="#packages" class="hover:text-brand-gold transition-colors">Tour Packages</a>
+          <a href="#services" class="hover:text-brand-gold transition-colors">Services</a>
+          <a href="#about" class="hover:text-brand-gold transition-colors">About Us</a>
+          <a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="toggleAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-neutral-300 bg-neutral-50 hover:bg-brand-dark hover:text-white hover:border-brand-dark text-xs font-bold text-neutral-800 transition-colors">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-brand-gold"></i>
+            <span id="toggleAdminLabel">Admin</span>
+          </button>
+
+          <button id="openBookingsBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-neutral-200 text-xs font-semibold text-neutral-800 hover:bg-neutral-50 transition-colors">
+            <i data-lucide="ticket" class="w-4 h-4 text-brand-gold"></i>
+            <span>My Trips</span>
+            <span id="bookingsBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-brand-dark text-white">0</span>
+          </button>
+
+          <a id="headerPhoneLink" href="tel:+919351906895" class="hidden md:flex flex-col items-end leading-tight group">
+            <span class="inline-flex items-center gap-2 bg-brand-dark text-white px-3.5 py-2 rounded-lg text-sm font-bold tracking-wide group-hover:bg-neutral-800 transition-colors shadow-sm">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-gold fill-brand-gold"></i>
+              <span id="headerPhoneText">+91 9351906895</span>
+            </span>
+            <span class="text-[10px] font-semibold tracking-wider text-neutral-500 mt-0.5 uppercase">24/7 Support</span>
+          </a>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-neutral-200 text-neutral-800 hover:bg-neutral-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">Home</a>
+      <a href="#fleet" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">Our Fleet</a>
+      <a href="#packages" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">Tour Packages</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">Services</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">About Us</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg font-semibold text-neutral-800 hover:bg-brand-goldLight">Contact Us</a>
+      <button type="button" id="mobileAdminTrigger" class="w-full text-left px-3 py-2 rounded-lg font-bold text-brand-dark bg-brand-goldLight">Open Admin Dashboard</button>
+      <div class="pt-2 border-t border-neutral-100 flex gap-2">
+        <a id="mobileMenuCall" href="tel:+919351906895" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-dark text-white py-2.5 rounded-lg text-sm font-bold"><i data-lucide="phone" class="w-4 h-4 text-brand-gold"></i> Call Now</a>
+        <a id="mobileMenuWa" href="https://wa.me/919351906895" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 text-white py-2.5 rounded-lg text-sm font-bold"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER WEBSITE VIEW ==================== -->
+  <main id="customerView">
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-neutral-100">
+      <div class="relative min-h-[500px] md:min-h-[560px] flex items-center">
+        <img src="./assets/hero.webp" alt="TravelWheels India white sedan on scenic mountain highway" class="absolute inset-0 w-full h-full object-cover object-right md:object-center hero-kenburns" />
+        <div class="absolute inset-0 hero-scrim"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-16 pb-20 md:pb-24">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-dark text-white text-[11px] font-bold tracking-widest uppercase mb-5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+              <span id="heroTaglineText">Safe • Comfortable • Reliable</span>
+            </div>
+
+            <h1 class="hero-enter hero-delay-1 text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.03] uppercase">
+              <span class="block text-brand-dark">Your Journey</span>
+              <span class="block text-brand-gold mt-1">Our Priority</span>
+            </h1>
+
+            <div class="speed-line w-full max-w-md my-4 hero-enter hero-delay-2"></div>
+
+            <p class="hero-enter hero-delay-2 text-sm sm:text-base font-bold text-brand-dark tracking-wide">
+              Outstation <span class="text-brand-gold mx-1">•</span> Local <span class="text-brand-gold mx-1">•</span> Airport Transfers <span class="text-brand-gold mx-1">•</span> Tours
+            </p>
+
+            <p class="mt-3 text-sm sm:text-base text-neutral-700 leading-relaxed max-w-md font-medium">
+              TravelWheels India offers comfortable, safe and reliable taxi services across India—from compact sedans to luxury SUVs, Tempo Travellers, and tourist coaches.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#booking-widget" class="btn-shimmer hero-enter hero-delay-3 inline-flex items-center justify-center gap-2.5 bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-extrabold text-sm uppercase tracking-wide px-6 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all">
+                <i data-lucide="car" class="w-4 h-4"></i> Book Your Ride
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2.5 bg-brand-dark hover:bg-neutral-800 text-white font-bold text-sm uppercase tracking-wide px-6 py-3.5 rounded-lg shadow-md transition-all">
+                <i data-lucide="phone-call" class="w-4 h-4 text-brand-gold"></i> Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DARK FEATURE BAR -->
+      <div class="relative z-10 bg-brand-dark text-white border-t-2 border-brand-gold/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-4 lg:divide-x lg:divide-white/15">
+            <div class="flex items-center gap-3 lg:px-2">
+              <div class="w-11 h-11 rounded-full border-2 border-brand-gold flex items-center justify-center shrink-0 text-brand-gold"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+              <div><h3 class="text-xs font-extrabold uppercase tracking-wider">Safe &amp; Secure</h3><p class="text-[11px] text-neutral-300 leading-snug">Your safety is our top priority</p></div>
+            </div>
+            <div class="flex items-center gap-3 lg:pl-4 lg:pr-2">
+              <div class="w-11 h-11 rounded-full border-2 border-brand-gold flex items-center justify-center shrink-0 text-brand-gold"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+              <div><h3 class="text-xs font-extrabold uppercase tracking-wider">Experienced Drivers</h3><p class="text-[11px] text-neutral-300 leading-snug">Verified &amp; professional drivers</p></div>
+            </div>
+            <div class="flex items-center gap-3 lg:pl-4 lg:pr-2">
+              <div class="w-11 h-11 rounded-full border-2 border-brand-gold flex items-center justify-center shrink-0 text-brand-gold"><i data-lucide="car-front" class="w-5 h-5"></i></div>
+              <div><h3 class="text-xs font-extrabold uppercase tracking-wider">Wide Range of Vehicles</h3><p class="text-[11px] text-neutral-300 leading-snug">From sedan to SUV &amp; tempo traveller</p></div>
+            </div>
+            <div class="flex items-center gap-3 lg:pl-4 lg:pr-2">
+              <div class="w-11 h-11 rounded-full border-2 border-brand-gold flex items-center justify-center shrink-0 text-brand-gold"><i data-lucide="indian-rupee" class="w-5 h-5"></i></div>
+              <div><h3 class="text-xs font-extrabold uppercase tracking-wider">Best Prices</h3><p class="text-[11px] text-neutral-300 leading-snug">Affordable fares with no hidden charges</p></div>
+            </div>
+            <div class="flex items-center gap-3 lg:pl-4 lg:pr-2 sm:col-span-2 lg:col-span-1">
+              <div class="w-11 h-11 rounded-full border-2 border-brand-gold flex items-center justify-center shrink-0 text-brand-gold"><i data-lucide="headphones" class="w-5 h-5"></i></div>
+              <div><h3 class="text-xs font-extrabold uppercase tracking-wider">24/7 Support</h3><p class="text-[11px] text-neutral-300 leading-snug">We are always here to help you</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ANIMATED ROUTE MARQUEE TICKER -->
+      <div class="relative z-10 bg-brand-gold text-brand-dark py-2.5 marquee-wrap font-black text-[11px] uppercase tracking-[0.18em] border-b border-black/10">
+        <div class="marquee-track">
+          <span>★ Delhi NCR → Jaipur</span><span>•</span>
+          <span>Gurugram → Agra Taj Mahal</span><span>•</span>
+          <span>Delhi → Shimla &amp; Manali</span><span>•</span>
+          <span>Jaipur → Udaipur Royal Tour</span><span>•</span>
+          <span>24/7 IGI Airport Transfers</span><span>•</span>
+          <span>Force Tempo Traveller (12–17 Seater)</span><span>•</span>
+          <span>Tata Luxury Tourist Coach</span><span>•</span>
+          <span>Helpline: +91 9351906895</span><span>•</span>
+          <span>★ Delhi NCR → Jaipur</span><span>•</span>
+          <span>Gurugram → Agra Taj Mahal</span><span>•</span>
+          <span>Delhi → Shimla &amp; Manali</span><span>•</span>
+          <span>Jaipur → Udaipur Royal Tour</span><span>•</span>
+          <span>24/7 IGI Airport Transfers</span><span>•</span>
+          <span>Force Tempo Traveller (12–17 Seater)</span><span>•</span>
+          <span>Tata Luxury Tourist Coach</span><span>•</span>
+          <span>Helpline: +91 9351906895</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING & FARE ESTIMATOR -->
+    <section id="booking-widget" class="reveal bg-brand-cream py-10 md:py-14 border-b border-neutral-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 overflow-hidden">
+          <div class="bg-brand-dark px-4 sm:px-6 pt-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button type="button" data-trip="outstation" class="trip-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white text-brand-dark flex items-center gap-2 transition-colors"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold"></i> Outstation</button>
+            <button type="button" data-trip="local" class="trip-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-neutral-300 hover:text-white flex items-center gap-2 transition-colors"><i data-lucide="clock" class="w-4 h-4"></i> Local Rental</button>
+            <button type="button" data-trip="airport" class="trip-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-neutral-300 hover:text-white flex items-center gap-2 transition-colors"><i data-lucide="plane" class="w-4 h-4"></i> Airport Transfer</button>
+            <button type="button" data-trip="tour" class="trip-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-neutral-300 hover:text-white flex items-center gap-2 transition-colors"><i data-lucide="compass" class="w-4 h-4"></i> Tour Package</button>
+          </div>
+
+          <form id="bookingForm" class="p-5 sm:p-6 md:p-8 space-y-5">
+            <div id="outstationModeRow" class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex rounded-lg bg-neutral-100 p-1">
+                <button type="button" data-mode="roundtrip" class="mode-btn px-3.5 py-1.5 rounded-md text-xs font-bold bg-brand-dark text-white transition-all">Round Trip</button>
+                <button type="button" data-mode="oneway" class="mode-btn px-3.5 py-1.5 rounded-md text-xs font-bold text-neutral-600 hover:text-brand-dark transition-all">One Way</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="font-semibold text-neutral-500 mr-1">Popular:</span>
+                <button type="button" data-from="Delhi NCR" data-to="Jaipur" data-km="280" class="route-chip px-2.5 py-1 rounded-full bg-brand-goldLight text-brand-dark font-semibold hover:bg-brand-gold transition-colors">Delhi → Jaipur</button>
+                <button type="button" data-from="Gurugram" data-to="Agra" data-km="235" class="route-chip px-2.5 py-1 rounded-full bg-brand-goldLight text-brand-dark font-semibold hover:bg-brand-gold transition-colors">Gurugram → Agra</button>
+                <button type="button" data-from="Delhi NCR" data-to="Manali" data-km="535" class="route-chip px-2.5 py-1 rounded-full bg-brand-goldLight text-brand-dark font-semibold hover:bg-brand-gold transition-colors">Delhi → Manali</button>
+                <button type="button" data-from="Jaipur" data-to="Udaipur" data-km="395" class="route-chip px-2.5 py-1 rounded-full bg-brand-goldLight text-brand-dark font-semibold hover:bg-brand-gold transition-colors">Jaipur → Udaipur</button>
+              </div>
+            </div>
+
+            <div id="localModeRow" class="hidden flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-neutral-700 mr-1">Select Rental Slab:</span>
+              <button type="button" data-slab="8h" class="slab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-dark text-white">8 Hrs / 80 km</button>
+              <button type="button" data-slab="12h" class="slab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200">12 Hrs / 120 km</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div>
+                <label for="pickupInput" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">Pickup Location</label>
+                <div class="relative">
+                  <i data-lucide="circle-dot" class="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="pickupInput" type="text" value="Delhi NCR" placeholder="Enter pickup city" required class="w-full pl-9 pr-3 py-2.5 rounded-lg border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+                </div>
+              </div>
+              <div id="dropFieldWrap">
+                <label for="dropInput" id="dropLabel" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">Drop / Destination</label>
+                <div class="relative">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="dropInput" type="text" value="Jaipur" placeholder="Enter destination" class="w-full pl-9 pr-3 py-2.5 rounded-lg border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+                </div>
+              </div>
+              <div>
+                <label for="dateInput" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">Travel Date</label>
+                <input id="dateInput" type="date" required class="w-full px-3 py-2.5 rounded-lg border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+              </div>
+              <div id="distanceFieldWrap">
+                <label for="distanceInput" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">Approx. Distance (km)</label>
+                <input id="distanceInput" type="number" min="20" max="5000" value="280" class="w-full px-3 py-2.5 rounded-lg border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+              </div>
+              <div>
+                <label for="vehicleSelect" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">Select Vehicle</label>
+                <select id="vehicleSelect" class="w-full px-3 py-2.5 rounded-lg border border-neutral-300 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-brand-gold"></select>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Estimated Fare</p>
+                  <p id="fareEstimateText" class="text-2xl sm:text-3xl font-black text-brand-dark">₹6,860</p>
+                </div>
+                <div class="text-xs text-neutral-600 leading-relaxed max-w-md" id="fareBreakdownText"></div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button type="submit" class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-extrabold text-sm uppercase tracking-wide px-6 py-3.5 rounded-lg shadow-md transition-all">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Reserve Cab
+                </button>
+                <button id="quickWhatsappBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-3.5 rounded-lg shadow-sm transition-all">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i> <span class="hidden sm:inline">WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEET SECTION -->
+    <section id="fleet" class="reveal py-14 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">Well-Maintained AC Fleet</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-dark tracking-tight mt-1">Choose Your Ride</h2>
+            <p class="text-sm text-neutral-600 mt-1.5 max-w-xl">Clean, GPS-enabled, chauffeur-driven vehicles. Live availability &amp; rates controlled from Admin Panel.</p>
+          </div>
+          <div id="fleetFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-cat="all" class="fleet-filter px-4 py-2 rounded-full text-xs font-bold bg-brand-dark text-white whitespace-nowrap">All</button>
+            <button type="button" data-cat="sedan" class="fleet-filter px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 whitespace-nowrap">Sedan</button>
+            <button type="button" data-cat="mpv" class="fleet-filter px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 whitespace-nowrap">SUV / MPV</button>
+            <button type="button" data-cat="luxury" class="fleet-filter px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 whitespace-nowrap">Luxury</button>
+            <button type="button" data-cat="group" class="fleet-filter px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 whitespace-nowrap">Tempo &amp; Bus</button>
+          </div>
+        </div>
+        <div id="fleetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <p class="text-center text-xs text-neutral-500 mt-7">*Tolls, parking &amp; state taxes extra at actuals. Rates can be edited live inside the Admin Panel.</p>
+      </div>
+    </section>
+
+    <!-- TOUR PACKAGES SECTION -->
+    <section id="packages" class="reveal py-14 md:py-20 bg-brand-cream border-y border-neutral-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">Curated India Circuits</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-brand-dark tracking-tight mt-1">Popular Tour Packages</h2>
+            <p class="text-sm text-neutral-600 mt-1.5 max-w-xl">Customizable road trips with experienced highway drivers and transparent vehicle pricing.</p>
+          </div>
+          <a id="customTourWaLink" href="https://wa.me/919351906895" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-dark hover:text-brand-goldDark">
+            Request Custom Itinerary <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="reveal py-14 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">What We Offer</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-dark tracking-tight mt-1">Complete Travel Solutions</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="navigation" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Outstation Cabs</h3><p class="text-sm text-neutral-600 mt-1.5">One-way drops and multi-day round trips connecting Delhi NCR, Rajasthan, Agra, Himachal, Uttarakhand &amp; pan-India.</p></div>
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="plane-landing" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Airport Transfers</h3><p class="text-sm text-neutral-600 mt-1.5">On-time 24/7 pickups and drops with flight-delay awareness and luggage assistance.</p></div>
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="clock" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Local City Rentals</h3><p class="text-sm text-neutral-600 mt-1.5">Flexible 8 hrs / 80 km and 12 hrs / 120 km packages for meetings, shopping, or sightseeing.</p></div>
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="gem" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Wedding &amp; VIP Fleet</h3><p class="text-sm text-neutral-600 mt-1.5">Luxury Fortuner, Innova Crysta &amp; guest buses coordinated for weddings and events.</p></div>
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="users" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Group &amp; Corporate Tours</h3><p class="text-sm text-neutral-600 mt-1.5">Tempo Travellers (12–17 seater) and Tata Tourist Coaches (27–45 seater) for offsites &amp; yatras.</p></div>
+          <div class="p-6 rounded-2xl border border-neutral-200 hover:border-brand-gold hover:shadow-lg transition-all"><div class="w-12 h-12 rounded-xl bg-brand-goldLight text-brand-dark flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-6 h-6"></i></div><h3 class="text-lg font-extrabold text-brand-dark">Corporate Mobility</h3><p class="text-sm text-neutral-600 mt-1.5">Dependable executive travel, employee shuttles &amp; monthly billing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="reveal py-14 md:py-20 bg-brand-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">About TravelWheels India</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">Safe Roads, Honest Fares &amp; On-Time Pickups</h2>
+          <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">Every booking is dispatched personally with verified drivers and vehicle details sent prior to pickup. Clean cars, transparent billing, and 24/7 support across India.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4"><p class="text-2xl font-black text-brand-gold">24/7</p><p class="text-xs text-neutral-300">Live Dispatch</p></div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4"><p class="text-2xl font-black text-brand-gold">6+</p><p class="text-xs text-neutral-300">Fleet Classes</p></div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4"><p class="text-2xl font-black text-brand-gold">100%</p><p class="text-xs text-neutral-300">AC Vehicles</p></div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4"><p class="text-2xl font-black text-brand-gold">Pan-India</p><p class="text-xs text-neutral-300">Routes</p></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="bg-white text-brand-dark rounded-2xl p-6 sm:p-8 shadow-2xl border-t-4 border-brand-gold">
+            <div class="flex items-center gap-3 mb-4">
+              <img src="./assets/app-icon.png" alt="TravelWheels App Icon" class="w-12 h-12 rounded-xl object-contain" />
+              <div><h3 class="font-black text-lg leading-tight">Full-Stack Ready</h3><p class="text-xs text-neutral-500">Website + PWA + Admin + SQLite</p></div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-neutral-700">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i> Real-time bookings &amp; inquiries saved to backend DB</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i> Password-protected Admin Dashboard</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i> Assign drivers, cab numbers &amp; export CSV</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i> Live rate &amp; availability control from Admin</li>
+            </ul>
+            <button type="button" id="aboutOpenAdminBtn" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-brand-dark hover:bg-neutral-800 text-white font-bold text-sm py-3 rounded-lg transition-colors">
+              <i data-lucide="shield" class="w-4 h-4 text-brand-gold"></i> Open Admin Panel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section id="contact" class="reveal py-14 md:py-20 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">Get In Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-dark tracking-tight">24/7 Booking &amp; Support Desk</h2>
+          <a id="contactCallCard" href="tel:+919351906895" class="flex items-center gap-4 p-4 rounded-xl bg-white border border-neutral-200 hover:border-brand-gold shadow-sm">
+            <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-gold flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></div>
+            <div><p class="text-[11px] font-bold uppercase text-neutral-500">Call 24/7 Helpline</p><p id="contactPhoneText" class="text-lg font-black text-brand-dark">+91 9351906895</p></div>
+          </a>
+          <a id="contactWaCard" href="https://wa.me/919351906895" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-white border border-neutral-200 hover:border-emerald-500 shadow-sm">
+            <div class="w-11 h-11 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+            <div><p class="text-[11px] font-bold uppercase text-neutral-500">WhatsApp Booking</p><p id="contactWaText" class="text-base font-extrabold text-brand-dark">Chat on +91 9351906895</p></div>
+          </a>
+        </div>
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-neutral-200/80 space-y-4">
+            <h3 class="text-xl font-black text-brand-dark">Request a Callback</h3>
+            <p class="text-xs text-neutral-500">Inquiries go directly into your Admin Panel inbox (and optionally WhatsApp).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label for="inqName" class="block text-xs font-bold text-neutral-700 mb-1">Full Name</label><input id="inqName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold" /></div>
+              <div><label for="inqPhone" class="block text-xs font-bold text-neutral-700 mb-1">Phone / WhatsApp</label><input id="inqPhone" type="tel" required placeholder="+91 98XXXXXX00" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold" /></div>
+            </div>
+            <div><label for="inqMessage" class="block text-xs font-bold text-neutral-700 mb-1">Trip Details</label><textarea id="inqMessage" rows="3" required placeholder="E.g. Need Innova Crysta Delhi to Jaipur for 3 days..." class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold resize-none"></textarea></div>
+            <button type="submit" class="inline-flex items-center gap-2 bg-brand-dark hover:bg-neutral-800 text-white font-bold text-sm px-6 py-3 rounded-lg"><i data-lucide="send" class="w-4 h-4 text-brand-gold"></i> Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-brand-dark text-neutral-300 py-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="./assets/app-icon.png" alt="TravelWheels India" class="w-9 h-9 rounded-full object-contain bg-white p-0.5" />
+          <div><p class="font-black text-white text-sm">TRAVEL<span class="text-brand-gold">WHEELS</span> INDIA</p><p id="footerTagline" class="text-[11px] text-neutral-400">Safe • Comfortable • Reliable</p></div>
+        </div>
+        <p id="footerCopy" class="text-xs text-neutral-500">© 2026 TravelWheels India • Helpline: +91 9351906895</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="adminView" class="hidden min-h-[calc(100vh-80px)] bg-neutral-100 py-6 md:py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Admin Login Card -->
+      <div id="adminLoginCard" class="max-w-md mx-auto my-12 bg-white rounded-2xl shadow-xl border border-neutral-200 overflow-hidden">
+        <div class="bg-brand-dark text-white p-6 text-center">
+          <img src="./assets/app-icon.png" alt="TW" class="w-14 h-14 mx-auto rounded-full bg-white p-1 mb-3 object-contain" />
+          <h2 class="text-xl font-black">Admin Dispatch Login</h2>
+          <p class="text-xs text-neutral-300 mt-1">Manage bookings, drivers, rates &amp; inquiries</p>
+        </div>
+        <form id="adminLoginForm" class="p-6 space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold text-neutral-700 mb-1">Admin Password</label>
+            <input id="adminPasswordInput" type="password" required placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+            <p class="text-[11px] text-neutral-500 mt-1.5">Demo / default password: <code class="bg-neutral-100 px-1.5 py-0.5 rounded font-bold text-brand-dark">tw2026</code> (change via <code class="bg-neutral-100 px-1 rounded">ADMIN_PASSWORD</code> env var when live).</p>
+          </div>
+          <p id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+          <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-extrabold text-sm py-3 rounded-lg transition-colors">Sign In to Dashboard</button>
+          <button type="button" id="backToSiteFromLogin" class="w-full py-2 text-xs font-bold text-neutral-500 hover:text-brand-dark">← Back to Customer Website</button>
+        </form>
+      </div>
+
+      <!-- Admin Authenticated Shell -->
+      <div id="adminDashboardShell" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-brand-dark text-white p-5 rounded-2xl shadow-lg">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="backendModeBadge" class="text-[10px] font-bold uppercase tracking-widest text-brand-gold">Preview Mode (Local Storage)</span>
+            </div>
+            <h2 class="text-2xl font-black mt-1">TravelWheels Admin Console</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-2 rounded-lg"><i data-lucide="download" class="w-4 h-4 text-brand-gold"></i> Export CSV</button>
+            <button id="adminRefreshBtn" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-2 rounded-lg"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh</button>
+            <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-5 gap-4"></div>
+
+        <!-- Admin Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-neutral-300 pb-2">
+          <button type="button" data-atab="bookings" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-brand-dark text-white whitespace-nowrap">Bookings</button>
+          <button type="button" data-atab="fleet" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-neutral-700 border border-neutral-200 whitespace-nowrap">Fleet &amp; Rates</button>
+          <button type="button" data-atab="packages" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-neutral-700 border border-neutral-200 whitespace-nowrap">Tour Packages</button>
+          <button type="button" data-atab="inquiries" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-neutral-700 border border-neutral-200 whitespace-nowrap">Inquiries</button>
+          <button type="button" data-atab="settings" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold bg-white text-neutral-700 border border-neutral-200 whitespace-nowrap">Settings</button>
+        </div>
+
+        <!-- TAB: Bookings -->
+        <div id="atab-bookings" class="admin-panel space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-4 rounded-xl border border-neutral-200">
+            <input id="adminSearchInput" type="text" placeholder="Search Booking ID, customer, phone or route..." class="flex-1 px-3.5 py-2 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold" />
+            <select id="adminStatusFilter" class="px-3.5 py-2 rounded-lg border border-neutral-300 text-sm font-semibold bg-white">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div id="adminBookingsList" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB: Fleet & Rates -->
+        <div id="atab-fleet" class="admin-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- TAB: Tour Packages -->
+        <div id="atab-packages" class="admin-panel hidden space-y-5">
+          <form id="addPackageForm" class="bg-white rounded-xl p-5 border border-neutral-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <div class="lg:col-span-2"><label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Package Title</label><input id="pkgTitle" required placeholder="E.g. Chardham Yatra" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Route</label><input id="pkgRoute" required placeholder="Delhi → Kedarnath" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Duration</label><input id="pkgDuration" required placeholder="6D / 5N" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Price (₹)</label><input id="pkgPrice" type="number" required placeholder="22000" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <button type="submit" class="bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-extrabold text-xs uppercase py-2.5 rounded-lg">+ Add Package</button>
+          </form>
+          <div id="adminPackagesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB: Inquiries -->
+        <div id="atab-inquiries" class="admin-panel hidden space-y-3"></div>
+
+        <!-- TAB: Settings -->
+        <div id="atab-settings" class="admin-panel hidden">
+          <form id="adminSettingsForm" class="bg-white rounded-2xl p-6 border border-neutral-200 max-w-xl space-y-4">
+            <h3 class="text-lg font-black text-brand-dark">Business &amp; Contact Settings</h3>
+            <div><label class="block text-xs font-bold text-neutral-700 mb-1">Helpline Display Number</label><input id="setPhoneDisplay" class="w-full px-3.5 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <div><label class="block text-xs font-bold text-neutral-700 mb-1">WhatsApp Number (digits only, with 91)</label><input id="setWhatsapp" class="w-full px-3.5 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <div><label class="block text-xs font-bold text-neutral-700 mb-1">Tagline</label><input id="setTagline" class="w-full px-3.5 py-2 rounded-lg border border-neutral-300 text-sm" /></div>
+            <button type="submit" class="bg-brand-dark hover:bg-neutral-800 text-white font-bold text-sm px-6 py-2.5 rounded-lg">Save Settings Live</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE APP BOTTOM NAV BAR -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-dark/95 backdrop-blur border-t border-white/10 text-white px-2 py-1.5 flex items-center justify-around">
+    <a href="#home" id="mNavHome" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-bold text-brand-gold"><i data-lucide="home" class="w-5 h-5"></i> Home</a>
+    <a href="#fleet" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-semibold text-neutral-300"><i data-lucide="car" class="w-5 h-5"></i> Fleet</a>
+    <a href="#packages" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-semibold text-neutral-300"><i data-lucide="compass" class="w-5 h-5"></i> Tours</a>
+    <button id="mobileBookingsBtn" type="button" class="relative flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-semibold text-neutral-300">
+      <i data-lucide="ticket" class="w-5 h-5"></i> Trips
+      <span id="mobileBookingsBadge" class="absolute top-0 right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-brand-gold text-brand-dark text-[9px] font-black flex items-center justify-center">0</span>
+    </button>
+    <a id="mNavCall" href="tel:+919351906895" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-semibold text-emerald-400"><i data-lucide="phone" class="w-5 h-5"></i> Call</a>
+  </nav>
+
+  <!-- BOOKING CONFIRMATION MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-neutral-200">
+      <div class="bg-brand-dark text-white px-6 py-4 flex items-center justify-between">
+        <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-gold">Booking Request</p><h3 class="text-lg font-black">Confirm Your Ride</h3></div>
+        <button id="closeBookingModal" type="button" class="text-neutral-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="confirmModalForm" class="p-6 space-y-4">
+        <div id="modalSummaryBox" class="bg-brand-cream rounded-xl p-4 text-xs space-y-1.5 border border-neutral-200"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="custName" class="block text-xs font-bold text-neutral-700 mb-1">Passenger Name</label><input id="custName" type="text" required placeholder="Enter name" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold" /></div>
+          <div><label for="custPhone" class="block text-xs font-bold text-neutral-700 mb-1">Mobile Number</label><input id="custPhone" type="tel" required placeholder="+91 98XXXXXX00" class="w-full px-3 py-2 rounded-lg border border-neutral-300 text-sm focus:ring-2 focus:ring-brand-gold" /></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-1">
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-extrabold text-sm py-3 rounded-lg"><i data-lucide="check-circle" class="w-4 h-4"></i> Confirm Booking &amp; Send WhatsApp</button>
+          <button id="cancelModalBtn" type="button" class="w-full py-2 text-xs font-bold text-neutral-500">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MY TRIPS DRAWER -->
+  <div id="bookingsDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="bg-brand-dark text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5"><i data-lucide="ticket" class="w-5 h-5 text-brand-gold"></i><h3 class="font-black text-base">My Trips &amp; Track Booking</h3></div>
+        <button id="closeBookingsDrawer" type="button" class="text-neutral-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 border-b border-neutral-200 bg-brand-cream flex gap-2">
+        <input id="trackIdInput" type="text" placeholder="Enter Trip ID (e.g. TW-123456)" class="flex-1 px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold bg-white" />
+        <button id="trackIdBtn" type="button" class="px-3.5 py-2 rounded-lg bg-brand-dark text-white text-xs font-bold">Track</button>
+      </div>
+      <div id="bookingsList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[calc(100%-2rem)]">
+    <div class="bg-brand-dark text-white px-4 py-3 rounded-xl shadow-2xl border border-brand-gold/50 flex items-center gap-2.5 text-sm font-semibold toast-enter">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
+      <span id="toastText">Done</span>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SETTINGS = {
+      brandName: 'TravelWheels India',
+      tagline: 'Safe • Comfortable • Reliable',
+      phoneDisplay: '+91 9351906895',
+      whatsappNumber: '919351906895'
+    };
+
+    const DEFAULT_FLEET = [
+      { id: 'aura', name: 'Hyundai Aura', category: 'sedan', badge: 'Popular Sedan', seats: '4+1 Seats', bags: '2 Large Bags', perKm: 11, allowance: 350, local8h: 1800, local12h: 2500, airport: 950, ac: 'AC • Music System', ideal: 'Solo, Couple & Small Family', img: './assets/aura.webp', available: true },
+      { id: 'ertiga', name: 'Maruti Suzuki Ertiga', category: 'mpv', badge: 'Family Favourite', seats: '6+1 Seats', bags: '3 Bags', perKm: 14, allowance: 400, local8h: 2400, local12h: 3200, airport: 1450, ac: 'Dual AC • Spacious', ideal: 'Family Trips & Airport Groups', img: './assets/ertiga.webp', available: true },
+      { id: 'innova', name: 'Toyota Innova Crysta', category: 'mpv', badge: 'Top Rated MPV', seats: '7+1 Seats', bags: '4 Large Bags', perKm: 18, allowance: 500, local8h: 3200, local12h: 4200, airport: 1950, ac: 'Rear AC • Captain Seats', ideal: 'Long Outstation & Corporate', img: './assets/innova.webp', available: true },
+      { id: 'fortuner', name: 'Toyota Fortuner', category: 'luxury', badge: 'VIP / Luxury', seats: '6+1 Seats', bags: '4 Bags', perKm: 38, allowance: 700, local8h: 6500, local12h: 8500, airport: 3800, ac: 'Premium AC • Leather', ideal: 'Weddings, VIP & Executive Travel', img: './assets/fortuner.webp', available: true },
+      { id: 'tempo', name: 'Force Tempo Traveller', category: 'group', badge: 'Group Roadtrips', seats: '12–17 Seats', bags: '10+ Bags', perKm: 26, allowance: 600, local8h: 4800, local12h: 6500, airport: 3500, ac: 'Pushback Seats • Carrier', ideal: 'Friends, Offsites & Pilgrimage', img: './assets/tempo.webp', available: true },
+      { id: 'bus', name: 'Tata Tourist Coach', category: 'group', badge: 'Large Groups', seats: '27–45 Seats', bags: 'Full Boot Storage', perKm: 48, allowance: 900, local8h: 9500, local12h: 12500, airport: 6500, ac: 'Luxury AC • Curtains', ideal: 'Weddings, Events & Group Tours', img: './assets/bus.webp', available: true }
+    ];
+
+    const DEFAULT_PACKAGES = [
+      { id: 'golden-triangle', title: 'Golden Triangle Classic', route: 'Delhi → Agra → Jaipur', duration: '4 Days / 3 Nights', distance: 740, vehicleId: 'aura', indicativePrice: 9900, highlights: ['Taj Mahal sunrise visit', 'Amber Fort & Hawa Mahal', 'Private AC cab + chauffeur'], img: './assets/tour-agra.webp' },
+      { id: 'royal-rajasthan', title: 'Royal Rajasthan Heritage', route: 'Jaipur → Jodhpur → Udaipur', duration: '6 Days / 5 Nights', distance: 1180, vehicleId: 'innova', indicativePrice: 24500, highlights: ['Forts, lakes & palace circuits', 'Flexible photo & food stops', 'Experienced highway driver'], img: './assets/tour-jaipur.webp' },
+      { id: 'himachal-hills', title: 'Himachal Hill Retreat', route: 'Delhi → Shimla → Manali', duration: '5 Days / 4 Nights', distance: 1150, vehicleId: 'ertiga', indicativePrice: 18500, highlights: ['Hill-experienced chauffeur', 'Solang Valley & Mall Road', 'Comfortable mountain SUV/MPV'], img: './assets/tour-himachal.webp' }
+    ];
+
+    const STORAGE_KEY = 'tw_india_fullstack_v2';
+    let state = {
+      useApi: false,
+      adminToken: '',
+      adminOpen: false,
+      adminTab: 'bookings',
+      tripType: 'outstation',
+      outstationMode: 'roundtrip',
+      localSlab: '8h',
+      fleetFilter: 'all',
+      pendingBooking: null,
+      settings: { ...DEFAULT_SETTINGS },
+      fleet: JSON.parse(JSON.stringify(DEFAULT_FLEET)),
+      packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+      bookings: [],
+      inquiries: []
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (Array.isArray(parsed.bookings)) state.bookings = parsed.bookings;
+          if (Array.isArray(parsed.inquiries)) state.inquiries = parsed.inquiries;
+          if (Array.isArray(parsed.fleet) && parsed.fleet.length) state.fleet = parsed.fleet;
+          if (Array.isArray(parsed.packages) && parsed.packages.length) state.packages = parsed.packages;
+        }
+        state.adminToken = localStorage.getItem('tw_admin_token') || '';
+      } catch (e) {}
+    }
+
+    function persistLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: state.settings,
+          fleet: state.fleet,
+          packages: state.packages,
+          bookings: state.bookings,
+          inquiries: state.inquiries
+        }));
+      } catch (e) {}
+    }
+
+    function formatINR(num) { return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN'); }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastContainer');
+      document.getElementById('toastText').textContent = msg;
+      wrap.classList.remove('hidden');
+      clearTimeout(window.__twToast);
+      window.__twToast = setTimeout(() => wrap.classList.add('hidden'), 3200);
+    }
+
+    function applySettingsToUI() {
+      const s = state.settings;
+      const cleanTel = (s.phoneDisplay || '').replace(/[^\d+]/g, '');
+      const wa = (s.whatsappNumber || '919351906895').replace(/\D/g, '');
+      document.getElementById('headerPhoneText').textContent = s.phoneDisplay;
+      document.getElementById('headerPhoneLink').href = `tel:${cleanTel}`;
+      document.getElementById('mobileMenuCall').href = `tel:${cleanTel}`;
+      document.getElementById('mobileMenuWa').href = `https://wa.me/${wa}`;
+      document.getElementById('mNavCall').href = `tel:${cleanTel}`;
+      document.getElementById('contactPhoneText').textContent = s.phoneDisplay;
+      document.getElementById('contactCallCard').href = `tel:${cleanTel}`;
+      document.getElementById('contactWaText').textContent = `Chat on ${s.phoneDisplay}`;
+      document.getElementById('contactWaCard').href = `https://wa.me/${wa}`;
+      document.getElementById('customTourWaLink').href = `https://wa.me/${wa}?text=${encodeURIComponent('Hi TravelWheels India, I want a custom tour quote.')}`;
+      document.getElementById('heroTaglineText').textContent = s.tagline;
+      document.getElementById('footerTagline').textContent = s.tagline;
+      document.getElementById('footerCopy').textContent = `© 2026 ${s.brandName} • Helpline: ${s.phoneDisplay}`;
+    }
+
+    function updateBadges() {
+      const count = state.bookings.filter(b => b.status !== 'Cancelled').length;
+      document.getElementById('bookingsBadge').textContent = count;
+      document.getElementById('mobileBookingsBadge').textContent = count;
+    }
+
+    function populateVehicleSelect() {
+      const sel = document.getElementById('vehicleSelect');
+      const prev = sel.value;
+      sel.innerHTML = state.fleet.filter(v => v.available !== false).map(v => `<option value="${v.id}">${v.name} (${v.seats}) — ₹${v.perKm}/km</option>`).join('');
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function buildWhatsAppMessage(b) {
+      const driverPart = b.driverName ? `%0A• Driver: ${b.driverName} (${b.driverPhone || ''})%0A• Cab No: ${b.cabNumber || ''}` : '';
+      return `Hello ${state.settings.brandName}!%0ABooking Details:%0A• Trip ID: ${b.id}%0A• Status: ${b.status}%0A• Service: ${b.tripLabel}%0A• Vehicle: ${b.vehicleName}%0A• Route: ${b.pickup}${b.drop ? ' → ' + b.drop : ''}%0A• Date: ${b.date}%0A• Fare: ${formatINR(b.total)}${driverPart}` + (b.customerName ? `%0A• Name: ${b.customerName}%0A• Phone: ${b.customerPhone}` : '');
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('fleetGrid');
+      const items = state.fleetFilter === 'all' ? state.fleet : state.fleet.filter(v => v.category === state.fleetFilter);
+      grid.innerHTML = items.map(v => `
+        <article class="vehicle-card bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-gold transition-all flex flex-col ${v.available === false ? 'opacity-65' : ''}">
+          <div class="relative bg-neutral-50/70 p-4 flex items-center justify-center h-48 overflow-hidden border-b border-neutral-100">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${v.available === false ? 'bg-red-600' : 'bg-brand-dark'} text-white text-[10px] font-bold uppercase tracking-wider">${v.available === false ? 'Booked Out' : v.badge}</span>
+            <img src="${v.img}" alt="${v.name}" class="vehicle-img max-h-40 w-auto object-contain" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div><h3 class="text-lg font-black text-brand-dark leading-tight">${v.name}</h3><p class="text-xs text-neutral-500 mt-0.5">${v.ideal}</p></div>
+              <div class="text-right shrink-0"><p class="text-lg font-black text-brand-dark">₹${v.perKm}<span class="text-xs font-semibold text-neutral-500">/km</span></p><p class="text-[10px] text-neutral-500">Local 8h: ${formatINR(v.local8h)}</p></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 text-xs text-neutral-700 font-semibold">
+              <div class="flex items-center gap-1.5 bg-neutral-50 px-2.5 py-1.5 rounded-lg"><i data-lucide="users" class="w-3.5 h-3.5 text-brand-gold"></i> ${v.seats}</div>
+              <div class="flex items-center gap-1.5 bg-neutral-50 px-2.5 py-1.5 rounded-lg"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-brand-gold"></i> ${v.bags}</div>
+              <div class="flex items-center gap-1.5 bg-neutral-50 px-2.5 py-1.5 rounded-lg col-span-2"><i data-lucide="wind" class="w-3.5 h-3.5 text-brand-gold"></i> ${v.ac}</div>
+            </div>
+            <div class="mt-auto pt-4 flex gap-2">
+              <button type="button" data-select-vehicle="${v.id}" ${v.available === false ? 'disabled' : ''} class="select-vehicle-btn flex-1 inline-flex items-center justify-center gap-1.5 bg-brand-gold hover:bg-brand-goldDark disabled:bg-neutral-300 text-brand-dark font-extrabold text-xs uppercase tracking-wide py-2.5 rounded-lg">${v.available === false ? 'Unavailable' : 'Select & Book'}</button>
+              <a href="https://wa.me/${state.settings.whatsappNumber}?text=${encodeURIComponent('Hi TravelWheels India, please share rates for ' + v.name + '.')}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-3 py-2.5 rounded-lg border border-emerald-600 text-emerald-700 hover:bg-emerald-50"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.select-vehicle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-select-vehicle');
+          document.getElementById('vehicleSelect').value = id;
+          calculateFare();
+          document.getElementById('booking-widget').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const v = state.fleet.find(x => x.id === id);
+          showToast(`${v.name} selected.`);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packagesGrid');
+      grid.innerHTML = state.packages.map(p => {
+        const veh = state.fleet.find(v => v.id === p.vehicleId);
+        return `
+          <article class="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-gold transition-all flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img src="${p.img || './assets/tour-jaipur.webp'}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-gold text-brand-dark text-[10px] font-black uppercase tracking-wider">${p.duration}</span>
+              <div class="absolute bottom-3 left-4 right-4 text-white"><h3 class="text-lg font-black leading-tight">${p.title}</h3><p class="text-xs text-neutral-200">${p.route}</p></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <ul class="space-y-1.5 text-xs text-neutral-700 mb-4">${(p.highlights || []).map(h => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-gold shrink-0"></i> ${h}</li>`).join('')}</ul>
+              <div class="mt-auto pt-4 border-t border-neutral-100 flex items-center justify-between gap-2">
+                <div><p class="text-[10px] font-bold uppercase text-neutral-500">Starting (${veh ? veh.name : 'AC Cab'})</p><p class="text-xl font-black text-brand-dark">${formatINR(p.indicativePrice)}</p></div>
+                <button type="button" data-package-id="${p.id}" class="book-package-btn inline-flex items-center gap-1.5 bg-brand-dark hover:bg-neutral-800 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-lg">Book Tour <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.book-package-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pkg = state.packages.find(x => x.id === btn.getAttribute('data-package-id'));
+          if (!pkg) return;
+          setTripType('tour');
+          document.getElementById('pickupInput').value = pkg.route.split('→')[0].trim();
+          document.getElementById('dropInput').value = pkg.title;
+          document.getElementById('distanceInput').value = pkg.distance || 600;
+          if (state.fleet.some(v => v.id === pkg.vehicleId)) document.getElementById('vehicleSelect').value = pkg.vehicleId;
+          openBookingModalWithCurrentForm(pkg);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setTripType(type) {
+      state.tripType = type;
+      document.querySelectorAll('.trip-tab').forEach(t => {
+        const active = t.getAttribute('data-trip') === type;
+        t.classList.toggle('bg-white', active);
+        t.classList.toggle('text-brand-dark', active);
+        t.classList.toggle('text-neutral-300', !active);
+      });
+      document.getElementById('outstationModeRow').classList.toggle('hidden', type !== 'outstation');
+      document.getElementById('localModeRow').classList.toggle('hidden', type !== 'local');
+      document.getElementById('dropFieldWrap').classList.toggle('hidden', type === 'local');
+      document.getElementById('distanceFieldWrap').classList.toggle('hidden', type === 'local' || type === 'airport');
+      document.getElementById('dropLabel').textContent = type === 'airport' ? 'Airport / Terminal' : type === 'tour' ? 'Tour Circuit' : 'Drop / Destination';
+      if (type === 'airport' && !document.getElementById('dropInput').value.toLowerCase().includes('airport')) {
+        document.getElementById('dropInput').value = 'IGI Airport (T3), Delhi';
+      }
+      calculateFare();
+    }
+
+    function calculateFare() {
+      const veh = state.fleet.find(v => v.id === document.getElementById('vehicleSelect').value) || state.fleet[0];
+      const dist = Math.max(20, parseFloat(document.getElementById('distanceInput').value) || 250);
+      let total = 0, detail = '';
+      if (state.tripType === 'local') {
+        total = state.localSlab === '8h' ? veh.local8h : veh.local12h;
+        detail = `Local ${state.localSlab === '8h' ? '8 Hrs / 80 km' : '12 Hrs / 120 km'} slab for ${veh.name}. Extra km ₹${veh.perKm}/km.`;
+      } else if (state.tripType === 'airport') {
+        total = veh.airport;
+        detail = `Fixed indicative airport pickup/drop for ${veh.name}. Toll & parking extra.`;
+      } else if (state.tripType === 'tour') {
+        const days = Math.max(2, Math.round(dist / 250));
+        total = dist * veh.perKm + days * veh.allowance;
+        detail = `${dist} km × ₹${veh.perKm}/km + ${days} days allowance (${formatINR(veh.allowance)}/day).`;
+      } else {
+        const billKm = state.outstationMode === 'roundtrip' ? dist * 2 : dist;
+        const days = Math.max(1, Math.ceil(billKm / 300));
+        const allowance = days * veh.allowance;
+        total = billKm * veh.perKm + allowance;
+        detail = `₹${veh.perKm}/km × ${billKm} km (${state.outstationMode === 'roundtrip' ? 'Round Trip' : 'One Way'}) + ${formatINR(allowance)} allowance. Tolls & parking extra.`;
+      }
+      document.getElementById('fareEstimateText').textContent = formatINR(total);
+      document.getElementById('fareBreakdownText').textContent = detail;
+      return { total, veh, dist };
+    }
+
+    function openBookingModalWithCurrentForm(pkg = null) {
+      const calc = calculateFare();
+      const pickup = document.getElementById('pickupInput').value.trim() || 'Delhi NCR';
+      const drop = state.tripType === 'local' ? `${state.localSlab === '8h' ? '8h/80km' : '12h/120km'} Local` : (document.getElementById('dropInput').value.trim() || 'India');
+      const date = document.getElementById('dateInput').value || new Date().toISOString().slice(0, 10);
+      const total = pkg ? pkg.indicativePrice : calc.total;
+      const tripLabel = pkg ? `Tour (${pkg.duration})` : state.tripType === 'outstation' ? `Outstation (${state.outstationMode === 'roundtrip' ? 'Round Trip' : 'One Way'})` : state.tripType === 'local' ? 'Local Rental' : state.tripType === 'airport' ? 'Airport Transfer' : 'Tour Package';
+
+      state.pendingBooking = { tripType: state.tripType, tripLabel, vehicleId: calc.veh.id, vehicleName: calc.veh.name, pickup, drop, date, distanceKm: calc.dist, total, status: 'Pending' };
+      document.getElementById('modalSummaryBox').innerHTML = `
+        <div class="flex justify-between"><span class="text-neutral-500">Service</span><span class="font-bold text-neutral-800">${tripLabel}</span></div>
+        <div class="flex justify-between"><span class="text-neutral-500">Vehicle</span><span class="font-bold text-neutral-800">${calc.veh.name}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-neutral-500">Route</span><span class="font-bold text-neutral-800 text-right">${pickup} → ${drop}</span></div>
+        <div class="flex justify-between"><span class="text-neutral-500">Date</span><span class="font-bold text-neutral-800">${date}</span></div>
+        <div class="flex justify-between pt-2 mt-1 border-t border-neutral-200"><span class="font-bold">Est. Fare</span><span class="font-black text-base text-brand-dark">${formatINR(total)}</span></div>
+      `;
+      document.getElementById('bookingModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function statusPill(st) {
+      const cls = st === 'Confirmed' ? 'bg-emerald-100 text-emerald-700' : st === 'Completed' ? 'bg-blue-100 text-blue-700' : st === 'Cancelled' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${cls}">${st}</span>`;
+    }
+
+    function renderBookingsDrawer(filterList = null) {
+      const items = filterList || state.bookings;
+      const list = document.getElementById('bookingsList');
+      if (!items.length) {
+        list.innerHTML = `<div class="text-center py-12 text-neutral-500 text-xs">No trips found yet. Book a cab or enter a valid Trip ID above.</div>`;
+        return;
+      }
+      list.innerHTML = items.map(b => `
+        <div class="rounded-xl border border-neutral-200 p-4 space-y-2 bg-white shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-black text-brand-dark">${b.id}</span>${statusPill(b.status)}</div>
+          <p class="text-sm font-extrabold">${b.vehicleName} • ${b.tripLabel}</p>
+          <p class="text-xs text-neutral-600">${b.pickup} → ${b.drop}</p>
+          ${b.driverName ? `<div class="text-[11px] bg-brand-goldLight px-2.5 py-1.5 rounded-lg font-semibold text-brand-dark">Driver: ${b.driverName} (${b.driverPhone || '-'}) • Cab: ${b.cabNumber || '-'}</div>` : ''}
+          <div class="flex items-center justify-between text-xs pt-2 border-t border-neutral-100"><span class="text-neutral-500 font-semibold">${b.date}</span><span class="font-black">${formatINR(b.total)}</span></div>
+          <a href="https://wa.me/${state.settings.whatsappNumber}?text=${buildWhatsAppMessage(b)}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-1.5 bg-emerald-600 text-white text-[11px] font-bold py-2 rounded-lg"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Share on WhatsApp</a>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== API HELPER ====================
+    async function apiFetch(url, opts = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (state.adminToken) headers['Authorization'] = `Bearer ${state.adminToken}`;
+      const res = await fetch(url, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    // ==================== ADMIN RENDERING ====================
+    function showAdminView(open) {
+      state.adminOpen = open;
+      document.getElementById('customerView').classList.toggle('hidden', open);
+      document.getElementById('customerDesktopNav').classList.toggle('lg:hidden', open);
+      document.getElementById('adminView').classList.toggle('hidden', !open);
+      document.getElementById('toggleAdminLabel').textContent = open ? 'Website' : 'Admin';
+      if (open) {
+        if (state.adminToken) {
+          document.getElementById('adminLoginCard').classList.add('hidden');
+          document.getElementById('adminDashboardShell').classList.remove('hidden');
+          loadAdminDashboard();
+        } else {
+          document.getElementById('adminLoginCard').classList.remove('hidden');
+          document.getElementById('adminDashboardShell').classList.add('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function loadAdminDashboard() {
+      document.getElementById('backendModeBadge').textContent = state.useApi ? 'Live Backend Connected (Node.js + SQLite)' : 'Interactive Preview Mode (Local Storage)';
+      if (state.useApi) {
+        try {
+          const data = await apiFetch('/api/admin/dashboard');
+          state.bookings = data.bookings;
+          state.inquiries = data.inquiries;
+          state.fleet = data.fleet;
+          state.packages = data.packages;
+          state.settings = data.settings;
+        } catch (err) {
+          if (err.message.toLowerCase().includes('session') || err.message.toLowerCase().includes('unauth')) {
+            state.adminToken = '';
+            try { localStorage.removeItem('tw_admin_token'); } catch (e) {}
+            showAdminView(true);
+            return;
+          }
+          showToast(err.message);
+        }
+      }
+      renderAdminAll();
+    }
+
+    function renderAdminAll() {
+      const b = state.bookings;
+      const rev = b.filter(x => x.status === 'Confirmed' || x.status === 'Completed').reduce((s, x) => s + (Number(x.total) || 0), 0);
+      document.getElementById('adminKpiGrid').innerHTML = `
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm"><p class="text-[11px] font-bold uppercase text-neutral-500">Total Bookings</p><p class="text-2xl font-black text-brand-dark mt-1">${b.length}</p></div>
+        <div class="bg-white rounded-xl p-4 border border-amber-200 shadow-sm"><p class="text-[11px] font-bold uppercase text-amber-700">Pending</p><p class="text-2xl font-black text-amber-600 mt-1">${b.filter(x => x.status === 'Pending').length}</p></div>
+        <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm"><p class="text-[11px] font-bold uppercase text-emerald-700">Confirmed</p><p class="text-2xl font-black text-emerald-600 mt-1">${b.filter(x => x.status === 'Confirmed').length}</p></div>
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm"><p class="text-[11px] font-bold uppercase text-neutral-500">Est. Revenue</p><p class="text-2xl font-black text-brand-dark mt-1">${formatINR(rev)}</p></div>
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm col-span-2 lg:col-span-1"><p class="text-[11px] font-bold uppercase text-neutral-500">New Inquiries</p><p class="text-2xl font-black text-brand-gold mt-1">${state.inquiries.filter(i => i.status === 'New').length}</p></div>
+      `;
+
+      renderAdminBookings();
+      renderAdminFleet();
+      renderAdminPackages();
+      renderAdminInquiries();
+
+      document.getElementById('setPhoneDisplay').value = state.settings.phoneDisplay || '';
+      document.getElementById('setWhatsapp').value = state.settings.whatsappNumber || '';
+      document.getElementById('setTagline').value = state.settings.tagline || '';
+      updateBadges();
+      applySettingsToUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminBookings() {
+      const q = (document.getElementById('adminSearchInput').value || '').toLowerCase();
+      const stFilter = document.getElementById('adminStatusFilter').value;
+      const filtered = state.bookings.filter(b => {
+        const matchStatus = stFilter === 'all' || b.status === stFilter;
+        const hay = `${b.id} ${b.customerName} ${b.customerPhone} ${b.pickup} ${b.drop} ${b.vehicleName}`.toLowerCase();
+        return matchStatus && (!q || hay.includes(q));
+      });
+      const wrap = document.getElementById('adminBookingsList');
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="bg-white rounded-xl p-8 text-center text-sm text-neutral-500 border border-neutral-200">No bookings match your filter. Create a test booking from the Customer Website!</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(b => `
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-neutral-200 shadow-sm space-y-3" data-bid="${b.id}">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2"><span class="font-black text-sm text-brand-dark">${b.id}</span>${statusPill(b.status)}<span class="text-xs text-neutral-500 font-semibold">${b.date}</span></div>
+              <p class="text-base font-extrabold text-neutral-900 mt-1">${b.customerName} <span class="text-xs font-semibold text-neutral-500">(${b.customerPhone})</span></p>
+              <p class="text-xs text-neutral-600">${b.vehicleName} • ${b.tripLabel} • <strong>${b.pickup} → ${b.drop}</strong></p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] font-bold uppercase text-neutral-500">Fare</p>
+              <p class="text-lg font-black text-brand-dark">${formatINR(b.total)}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-3 border-t border-neutral-100">
+            <select data-field="status" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs font-bold bg-white">
+              ${['Pending', 'Confirmed', 'Completed', 'Cancelled'].map(s => `<option value="${s}" ${b.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <input data-field="driverName" value="${b.driverName || ''}" placeholder="Driver Name" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs" />
+            <input data-field="driverPhone" value="${b.driverPhone || ''}" placeholder="Driver Phone" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs" />
+            <input data-field="cabNumber" value="${b.cabNumber || ''}" placeholder="Cab No (e.g. DL01AB1234)" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs" />
+            <input data-field="finalFare" type="number" value="${b.finalFare ?? b.total}" placeholder="Final Fare ₹" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs font-bold" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-save-bid="${b.id}" class="save-booking-btn bg-brand-dark hover:bg-neutral-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">Save Changes</button>
+            <a href="https://wa.me/${String(b.customerPhone || '').replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}?text=${buildWhatsAppMessage(b)}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">WhatsApp Customer</a>
+            <button type="button" data-del-bid="${b.id}" class="del-booking-btn ml-auto text-red-600 hover:bg-red-50 text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.save-booking-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-save-bid');
+          const card = wrap.querySelector(`[data-bid="${id}"]`);
+          const payload = {
+            status: card.querySelector('[data-field="status"]').value,
+            driverName: card.querySelector('[data-field="driverName"]').value.trim(),
+            driverPhone: card.querySelector('[data-field="driverPhone"]').value.trim(),
+            cabNumber: card.querySelector('[data-field="cabNumber"]').value.trim(),
+            finalFare: Number(card.querySelector('[data-field="finalFare"]').value) || 0
+          };
+          if (state.useApi) {
+            await apiFetch(`/api/admin/bookings/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+            await loadAdminDashboard();
+          } else {
+            const target = state.bookings.find(x => x.id === id);
+            if (target) Object.assign(target, payload, { total: payload.finalFare });
+            persistLocalState();
+            renderAdminAll();
+          }
+          showToast(`Booking ${id} updated.`);
+        });
+      });
+
+      wrap.querySelectorAll('.del-booking-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-del-bid');
+          if (state.useApi) {
+            await apiFetch(`/api/admin/bookings/${id}`, { method: 'DELETE' });
+            await loadAdminDashboard();
+          } else {
+            state.bookings = state.bookings.filter(x => x.id !== id);
+            persistLocalState();
+            renderAdminAll();
+          }
+          showToast(`Booking ${id} deleted.`);
+        });
+      });
+    }
+
+    function renderAdminFleet() {
+      const wrap = document.getElementById('atab-fleet');
+      wrap.innerHTML = state.fleet.map(v => `
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm space-y-3" data-fid="${v.id}">
+          <div class="flex items-center gap-3">
+            <img src="${v.img}" alt="${v.name}" class="w-20 h-14 object-contain bg-neutral-50 rounded-lg p-1" />
+            <div class="flex-1"><h4 class="font-black text-brand-dark">${v.name}</h4><p class="text-xs text-neutral-500">${v.seats}</p></div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input data-ffield="available" type="checkbox" ${v.available !== false ? 'checked' : ''} class="w-4 h-4 accent-brand-gold" />
+              Available
+            </label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div><label class="block text-[10px] font-bold text-neutral-500">₹ / km</label><input data-ffield="perKm" type="number" value="${v.perKm}" class="w-full px-2 py-1.5 rounded border border-neutral-300 font-bold" /></div>
+            <div><label class="block text-[10px] font-bold text-neutral-500">Allowance</label><input data-ffield="allowance" type="number" value="${v.allowance}" class="w-full px-2 py-1.5 rounded border border-neutral-300 font-bold" /></div>
+            <div><label class="block text-[10px] font-bold text-neutral-500">Local 8h</label><input data-ffield="local8h" type="number" value="${v.local8h}" class="w-full px-2 py-1.5 rounded border border-neutral-300 font-bold" /></div>
+            <div><label class="block text-[10px] font-bold text-neutral-500">Airport ₹</label><input data-ffield="airport" type="number" value="${v.airport}" class="w-full px-2 py-1.5 rounded border border-neutral-300 font-bold" /></div>
+          </div>
+          <button type="button" data-save-fid="${v.id}" class="save-fleet-btn bg-brand-dark hover:bg-neutral-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Update Live Rates</button>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.save-fleet-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-save-fid');
+          const card = wrap.querySelector(`[data-fid="${id}"]`);
+          const payload = {
+            available: card.querySelector('[data-ffield="available"]').checked,
+            perKm: Number(card.querySelector('[data-ffield="perKm"]').value) || 0,
+            allowance: Number(card.querySelector('[data-ffield="allowance"]').value) || 0,
+            local8h: Number(card.querySelector('[data-ffield="local8h"]').value) || 0,
+            airport: Number(card.querySelector('[data-ffield="airport"]').value) || 0
+          };
+          if (state.useApi) {
+            await apiFetch(`/api/admin/fleet/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+            await loadAdminDashboard();
+          } else {
+            const v = state.fleet.find(x => x.id === id);
+            if (v) Object.assign(v, payload);
+            persistLocalState();
+          }
+          populateVehicleSelect();
+          renderFleet();
+          calculateFare();
+          showToast('Rates & availability updated live!');
+        });
+      });
+    }
+
+    function renderAdminPackages() {
+      const wrap = document.getElementById('adminPackagesList');
+      wrap.innerHTML = state.packages.map(p => `
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm space-y-2">
+          <div class="flex justify-between items-start"><h4 class="font-black text-brand-dark">${p.title}</h4><span class="text-xs font-bold bg-brand-goldLight px-2 py-0.5 rounded">${p.duration}</span></div>
+          <p class="text-xs text-neutral-600">${p.route}</p>
+          <p class="text-lg font-black text-brand-dark">${formatINR(p.indicativePrice)}</p>
+          <button type="button" data-del-pkg="${p.id}" class="del-pkg-btn text-xs font-bold text-red-600 hover:underline">Delete Package</button>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('.del-pkg-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-del-pkg');
+          if (state.useApi) {
+            await apiFetch(`/api/admin/packages/${id}`, { method: 'DELETE' });
+            await loadAdminDashboard();
+          } else {
+            state.packages = state.packages.filter(x => x.id !== id);
+            persistLocalState();
+            renderAdminPackages();
+          }
+          renderPackages();
+          showToast('Package removed.');
+        });
+      });
+    }
+
+    function renderAdminInquiries() {
+      const wrap = document.getElementById('atab-inquiries');
+      if (!state.inquiries.length) {
+        wrap.innerHTML = `<div class="bg-white rounded-xl p-8 text-center text-sm text-neutral-500 border border-neutral-200">No callback inquiries yet.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.inquiries.map(i => `
+        <div class="bg-white rounded-xl p-4 border border-neutral-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2"><span class="font-black text-sm text-brand-dark">${i.name}</span><span class="text-xs text-neutral-500">${i.phone}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${i.status === 'New' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${i.status}</span></div>
+            <p class="text-xs text-neutral-700 mt-1">${i.message}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <a href="tel:${i.phone}" class="bg-brand-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg">Call</a>
+            <button type="button" data-inq-done="${i.id}" class="mark-inq-btn border border-emerald-600 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-lg">Mark Contacted</button>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('.mark-inq-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-inq-done');
+          if (state.useApi) {
+            await apiFetch(`/api/admin/inquiries/${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'Contacted' }) });
+            await loadAdminDashboard();
+          } else {
+            const target = state.inquiries.find(x => String(x.id) === String(id));
+            if (target) target.status = 'Contacted';
+            persistLocalState();
+            renderAdminAll();
+          }
+          showToast('Marked as Contacted.');
+        });
+      });
+    }
+
+    function exportLocalCsv() {
+      const cols = ['ID', 'Status', 'Type', 'Vehicle', 'Pickup', 'Drop', 'Date', 'Customer', 'Phone', 'Fare', 'Driver', 'Driver Phone', 'Cab No'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [cols.map(esc).join(',')];
+      for (const b of state.bookings) {
+        lines.push([b.id, b.status, b.tripLabel, b.vehicleName, b.pickup, b.drop, b.date, b.customerName, b.customerPhone, b.total, b.driverName, b.driverPhone, b.cabNumber].map(esc).join(','));
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'travelwheels-bookings.csv';
+      a.click();
+    }
+
+    // ==================== INIT ====================
+    async function init() {
+      loadLocalState();
+      // Auto-detect real Node.js backend if running live on server
+      if (location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch('/api/bootstrap', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            state.useApi = true;
+            if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+            if (Array.isArray(data.fleet) && data.fleet.length) state.fleet = data.fleet;
+            if (Array.isArray(data.packages) && data.packages.length) state.packages = data.packages;
+          }
+        } catch (e) {
+          state.useApi = false;
+        }
+      }
+
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('dateInput').value = tomorrow.toISOString().slice(0, 10);
+
+      applySettingsToUI();
+      populateVehicleSelect();
+      renderFleet();
+      renderPackages();
+      calculateFare();
+      updateBadges();
+
+      // Nav & mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+      document.getElementById('toggleAdminBtn').addEventListener('click', () => showAdminView(!state.adminOpen));
+      document.getElementById('aboutOpenAdminBtn').addEventListener('click', () => showAdminView(true));
+      document.getElementById('mobileAdminTrigger').addEventListener('click', () => { document.getElementById('mobileMenu').classList.add('hidden'); showAdminView(true); });
+      document.getElementById('backToSiteFromLogin').addEventListener('click', () => showAdminView(false));
+      document.getElementById('brandHomeLink').addEventListener('click', () => showAdminView(false));
+      document.getElementById('mNavHome').addEventListener('click', () => showAdminView(false));
+
+      // Booking tabs & inputs
+      document.querySelectorAll('.trip-tab').forEach(btn => btn.addEventListener('click', () => setTripType(btn.getAttribute('data-trip'))));
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.outstationMode = btn.getAttribute('data-mode');
+        document.querySelectorAll('.mode-btn').forEach(b => { b.classList.toggle('bg-brand-dark', b === btn); b.classList.toggle('text-white', b === btn); b.classList.toggle('text-neutral-600', b !== btn); });
+        calculateFare();
+      }));
+      document.querySelectorAll('.slab-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.localSlab = btn.getAttribute('data-slab');
+        document.querySelectorAll('.slab-btn').forEach(b => { b.classList.toggle('bg-brand-dark', b === btn); b.classList.toggle('text-white', b === btn); b.classList.toggle('bg-neutral-100', b !== btn); });
+        calculateFare();
+      }));
+      document.querySelectorAll('.route-chip').forEach(c => c.addEventListener('click', () => {
+        document.getElementById('pickupInput').value = c.getAttribute('data-from');
+        document.getElementById('dropInput').value = c.getAttribute('data-to');
+        document.getElementById('distanceInput').value = c.getAttribute('data-km');
+        calculateFare();
+      }));
+      ['distanceInput', 'vehicleSelect'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateFare);
+        document.getElementById(id).addEventListener('change', calculateFare);
+      });
+      document.querySelectorAll('.fleet-filter').forEach(btn => btn.addEventListener('click', () => {
+        state.fleetFilter = btn.getAttribute('data-cat');
+        document.querySelectorAll('.fleet-filter').forEach(b => { b.classList.toggle('bg-brand-dark', b === btn); b.classList.toggle('text-white', b === btn); b.classList.toggle('bg-neutral-100', b !== btn); });
+        renderFleet();
+      }));
+
+      // Booking submit
+      document.getElementById('bookingForm').addEventListener('submit', e => { e.preventDefault(); openBookingModalWithCurrentForm(); });
+      document.getElementById('quickWhatsappBtn').addEventListener('click', () => {
+        const calc = calculateFare();
+        const b = { id: 'INQ', status: 'Inquiry', tripLabel: state.tripType, vehicleName: calc.veh.name, pickup: document.getElementById('pickupInput').value, drop: document.getElementById('dropInput').value, date: document.getElementById('dateInput').value, total: calc.total };
+        window.open(`https://wa.me/${state.settings.whatsappNumber}?text=${buildWhatsAppMessage(b)}`, '_blank', 'noopener');
+      });
+
+      const closeModal = () => document.getElementById('bookingModal').classList.add('hidden');
+      document.getElementById('closeBookingModal').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+      document.getElementById('confirmModalForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!state.pendingBooking) return;
+        const p = state.pendingBooking;
+        const customerName = document.getElementById('custName').value.trim();
+        const customerPhone = document.getElementById('custPhone').value.trim();
+        let saved;
+        if (state.useApi) {
+          try {
+            const resp = await apiFetch('/api/bookings', {
+              method: 'POST',
+              body: JSON.stringify({ ...p, customerName, customerPhone, estimatedFare: p.total })
+            });
+            saved = resp.booking;
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        } else {
+          saved = { ...p, id: 'TW-' + Math.floor(100000 + Math.random() * 900000), customerName, customerPhone, driverName: '', driverPhone: '', cabNumber: '', createdAt: new Date().toISOString() };
+        }
+        state.bookings.unshift(saved);
+        persistLocalState();
+        updateBadges();
+        state.pendingBooking = null;
+        closeModal();
+        document.getElementById('confirmModalForm').reset();
+        showToast(`Booking ${saved.id} confirmed & sent to Admin!`);
+        window.open(`https://wa.me/${state.settings.whatsappNumber}?text=${buildWhatsAppMessage(saved)}`, '_blank', 'noopener');
+      });
+
+      // Drawer & Track
+      const openDrawer = () => { renderBookingsDrawer(); document.getElementById('bookingsDrawer').classList.remove('hidden'); };
+      document.getElementById('openBookingsBtn').addEventListener('click', openDrawer);
+      document.getElementById('mobileBookingsBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeBookingsDrawer').addEventListener('click', () => document.getElementById('bookingsDrawer').classList.add('hidden'));
+      document.getElementById('trackIdBtn').addEventListener('click', async () => {
+        const id = document.getElementById('trackIdInput').value.trim().toUpperCase();
+        if (!id) { renderBookingsDrawer(); return; }
+        if (state.useApi) {
+          try { const r = await apiFetch(`/api/bookings/${id}`); renderBookingsDrawer([r.booking]); return; } catch { renderBookingsDrawer([]); return; }
+        }
+        renderBookingsDrawer(state.bookings.filter(b => b.id.toUpperCase() === id));
+      });
+
+      // Contact Inquiry
+      document.getElementById('contactForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('inqName').value.trim();
+        const phone = document.getElementById('inqPhone').value.trim();
+        const message = document.getElementById('inqMessage').value.trim();
+        if (state.useApi) {
+          try {
+            const r = await apiFetch('/api/inquiries', { method: 'POST', body: JSON.stringify({ name, phone, message }) });
+            state.inquiries.unshift({ id: r.id, name, phone, message, status: 'New', createdAt: r.createdAt });
+          } catch (err) { showToast(err.message); return; }
+        } else {
+          state.inquiries.unshift({ id: Date.now(), name, phone, message, status: 'New', createdAt: new Date().toISOString() });
+          persistLocalState();
+        }
+        document.getElementById('contactForm').reset();
+        showToast('Inquiry received! Visible in Admin Panel.');
+      });
+
+      // Admin Login / Logout / Tabs
+      document.getElementById('adminLoginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const pw = document.getElementById('adminPasswordInput').value;
+        const errEl = document.getElementById('adminLoginError');
+        errEl.classList.add('hidden');
+        if (state.useApi) {
+          try {
+            const r = await apiFetch('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: pw }) });
+            state.adminToken = r.token;
+          } catch (err) {
+            errEl.textContent = err.message;
+            errEl.classList.remove('hidden');
+            return;
+          }
+        } else {
+          if (pw !== 'tw2026') {
+            errEl.textContent = 'Invalid password. Demo password is: tw2026';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          state.adminToken = 'local-preview-token';
+        }
+        try { localStorage.setItem('tw_admin_token', state.adminToken); } catch (err) {}
+        document.getElementById('adminPasswordInput').value = '';
+        showAdminView(true);
+      });
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        if (state.useApi) { try { await apiFetch('/api/admin/logout', { method: 'POST' }); } catch (e) {} }
+        state.adminToken = '';
+        try { localStorage.removeItem('tw_admin_token'); } catch (e) {}
+        showAdminView(true);
+      });
+
+      document.getElementById('adminRefreshBtn').addEventListener('click', () => { loadAdminDashboard(); showToast('Dashboard refreshed.'); });
+      document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+        if (state.useApi) {
+          const res = await fetch('/api/admin/export/bookings.csv', { headers: { Authorization: `Bearer ${state.adminToken}` } });
+          if (res.ok) {
+            const blob = await res.blob();
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'travelwheels-bookings.csv'; a.click();
+          }
+        } else exportLocalCsv();
+      });
+
+      document.querySelectorAll('.admin-tab').forEach(btn => btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-atab');
+        state.adminTab = tab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          const act = b === btn;
+          b.classList.toggle('bg-brand-dark', act); b.classList.toggle('text-white', act);
+          b.classList.toggle('bg-white', !act); b.classList.toggle('text-neutral-700', !act);
+        });
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`atab-${tab}`).classList.remove('hidden');
+      }));
+
+      document.getElementById('adminSearchInput').addEventListener('input', renderAdminBookings);
+      document.getElementById('adminStatusFilter').addEventListener('change', renderAdminBookings);
+
+      document.getElementById('addPackageForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const payload = {
+          title: document.getElementById('pkgTitle').value.trim(),
+          route: document.getElementById('pkgRoute').value.trim(),
+          duration: document.getElementById('pkgDuration').value.trim(),
+          indicativePrice: Number(document.getElementById('pkgPrice').value) || 0,
+          distance: 650,
+          vehicleId: 'innova',
+          highlights: ['Private AC cab & driver', 'Flexible sightseeing stops', 'Transparent pricing'],
+          img: './assets/tour-jaipur.webp'
+        };
+        if (state.useApi) {
+          payload.img = './assets/tour-jaipur.webp';
+          await apiFetch('/api/admin/packages', { method: 'POST', body: JSON.stringify(payload) });
+          await loadAdminDashboard();
+        } else {
+          state.packages.push({ id: 'pkg-' + Date.now().toString(36), ...payload });
+          persistLocalState();
+          renderAdminPackages();
+        }
+        renderPackages();
+        document.getElementById('addPackageForm').reset();
+        showToast('New tour package added live!');
+      });
+
+      document.getElementById('adminSettingsForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const payload = {
+          phoneDisplay: document.getElementById('setPhoneDisplay').value.trim(),
+          whatsappNumber: document.getElementById('setWhatsapp').value.replace(/\D/g, ''),
+          tagline: document.getElementById('setTagline').value.trim()
+        };
+        if (state.useApi) {
+          await apiFetch('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) });
+        }
+        state.settings = { ...state.settings, ...payload };
+        persistLocalState();
+        applySettingsToUI();
+        showToast('Business settings saved live!');
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+
+    // ====== MOTION ENGINE ======
+    function initMotionEffects() {
+      // Dismiss preloader quickly
+      const pre = document.getElementById('twPreloader');
+      if (pre) setTimeout(() => pre.classList.add('hide'), 650);
+
+      // Scroll progress hairline
+      const bar = document.getElementById('scrollProgressBar');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const max = (h.scrollHeight - h.clientHeight) || 1;
+        const pct = Math.min(100, Math.max(0, (h.scrollTop / max) * 100));
+        if (bar) bar.style.width = pct + '%';
+      }, { passive: true });
+
+      // Reveal sections on scroll
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+      }
+
+      // 3D subtle mouse tilt on fleet cards
+      document.addEventListener('mousemove', (e) => {
+        const card = e.target.closest('.vehicle-card');
+        document.querySelectorAll('.vehicle-card').forEach(c => {
+          if (c !== card) c.style.transform = '';
+        });
+        if (!card || window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+      });
+    }
+    window.addEventListener('DOMContentLoaded', initMotionEffects);
+
+  </script>
+
+  <!-- FLOATING WHATSAPP QUICK BOOK FAB (Desktop) -->
+  <a id="floatingWaFab" href="https://wa.me/919351906895?text=Hi%20TravelWheels%20India%2C%20I%20want%20to%20book%20a%20ride." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="hidden md:inline-flex items-center gap-2 fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 rounded-full shadow-2xl fab-pulse transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>Instant Booking</span>
+  </a>
+
+</body>
+</html>
