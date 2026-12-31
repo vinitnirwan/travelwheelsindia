@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: travelwheels-india
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        generateValue: false
+        value: tw2026
+      - key: DB_PATH
+        value: /tmp/travelwheels.db
